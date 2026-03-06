@@ -1,0 +1,434 @@
+---
+title: 'Browser Issues'
+description: 'Solving browser-specific problems'
+---
+
+## Browser Translation Plugin Issues
+
+<Warning>
+  **Most Common Browser Issue**: Translation plugins interfering with HappyCapy
+</Warning>
+
+### Symptoms
+
+- Login page doesn't display correctly
+- Interface elements are misaligned
+- Text appears garbled or in mixed languages
+- Buttons don't work properly
+- Page freezes or behaves unexpectedly
+
+### Cause
+
+Browser translation plugins (Google Translate, immersive-translate, etc.) inject code that interferes with HappyCapy's JavaScript.
+
+### Solution
+
+<Steps>
+  <Step title="Disable Translation Plugin">
+    **Temporary fix**: Disable the translation extension
+
+    **Chrome/Edge**:
+    1. Click Extensions icon (puzzle piece)
+    2. Find translation extension
+    3. Toggle off
+
+    **Firefox**:
+    1. Menu → Add-ons
+    2. Find translation extension
+    3. Click "Disable"
+  </Step>
+
+  <Step title="Turn Off Auto-Translate">
+    **For Google Translate built-in**:
+
+    1. Right-click on page
+    2. Select "Translate to English" (or your language)
+    3. Click "Options"
+    4. Choose "Never translate this site"
+  </Step>
+
+  <Step title="Refresh Page">
+    After disabling translation:
+
+    ```bash
+    Ctrl+Shift+R (Windows/Linux)
+    Cmd+Shift+R (Mac)
+    ```
+
+    This hard-refreshes and clears cached translation code.
+  </Step>
+</Steps>
+
+<Tip>
+  **Permanent solution**: Whitelist happycapy.ai in your translation extension settings.
+</Tip>
+
+## Mobile Browser Issues
+
+### iOS Chrome Freezing
+
+**Problem**: Page freezes after AI response on iPhone/iPad Chrome.
+
+<Info>
+  **Known Issue**: Under investigation by our team.
+</Info>
+
+**Workarounds**:
+
+<CardGroup cols={2}>
+  <Card title="Use Safari" icon="safari">
+    Switch to Safari on iOS for better stability.
+  </Card>
+
+  <Card title="Request Desktop Site" icon="desktop">
+    In Chrome: Menu → "Request Desktop Site"
+
+    This uses the desktop version on mobile.
+  </Card>
+</CardGroup>
+
+### Mobile Layout Issues
+
+**Problem**: Interface doesn't fit screen or elements overlap.
+
+**Solutions**:
+
+1. **Rotate device**: Try landscape orientation
+2. **Zoom reset**: Pinch to reset zoom level to 100%
+3. **Clear cache**: Settings → Clear browsing data
+4. **Update browser**: Ensure latest version
+
+## Supported Browsers
+
+<Tabs>
+  <Tab title="✅ Fully Supported">
+    These browsers work perfectly with HappyCapy:
+
+    | Browser | Min Version | Notes |
+    |---------|------------|-------|
+    | Chrome | 90+ | Best experience |
+    | Edge | 90+ | Chromium-based |
+    | Safari | 14+ | macOS & iOS |
+    | Firefox | 88+ | Full support |
+    | Brave | 1.24+ | Privacy-focused |
+  </Tab>
+
+  <Tab title="⚠️ Partial Support">
+    These browsers work but may have minor issues:
+
+    | Browser | Issues | Recommendation |
+    |---------|--------|----------------|
+    | Opera | Translation conflicts | Disable translation |
+    | Vivaldi | Custom UI quirks | Use standard theme |
+    | Samsung Internet | Layout issues | Use Chrome instead |
+  </Tab>
+
+  <Tab title="❌ Not Supported">
+    These browsers have known compatibility issues:
+
+    - Internet Explorer (any version)
+    - Browsers below minimum versions
+    - Very old mobile browsers
+  </Tab>
+</Tabs>
+
+## Common Browser-Specific Fixes
+
+### Chrome/Edge
+
+<AccordionGroup>
+  <Accordion title="WebSocket Connection Failed" icon="plug">
+    **Fix**:
+    1. Disable firewall/antivirus temporarily
+    2. Check no browser extensions are blocking WebSockets
+    3. Try incognito mode
+  </Accordion>
+
+  <Accordion title="High Memory Usage" icon="memory">
+    **Fix**:
+    1. Close unused tabs
+    2. Restart browser
+    3. Clear cache and cookies
+    4. Disable unnecessary extensions
+  </Accordion>
+
+  <Accordion title="Extensions Causing Issues" icon="puzzle-piece">
+    **Test in incognito mode** (extensions disabled):
+    ```
+    Ctrl+Shift+N (Windows/Linux)
+    Cmd+Shift+N (Mac)
+    ```
+
+    If it works in incognito, an extension is the culprit.
+  </Accordion>
+</AccordionGroup>
+
+### Firefox
+
+<AccordionGroup>
+  <Accordion title="Enhanced Tracking Protection" icon="shield">
+    Sometimes blocks necessary scripts.
+
+    **Fix**:
+    1. Click shield icon in address bar
+    2. Toggle off "Enhanced Tracking Protection"
+    3. Refresh page
+  </Accordion>
+
+  <Accordion title="Strict Privacy Settings" icon="lock">
+    May interfere with functionality.
+
+    **Fix**:
+    1. Settings → Privacy & Security
+    2. Set to "Standard" instead of "Strict"
+    3. Or add happycapy.ai to exceptions
+  </Accordion>
+</AccordionGroup>
+
+### Safari
+
+<AccordionGroup>
+  <Accordion title="Cross-Site Tracking Prevention" icon="shield-halved">
+    Can cause login issues.
+
+    **Fix**:
+    1. Safari → Preferences → Privacy
+    2. Uncheck "Prevent cross-site tracking"
+    3. Or add happycapy.ai to exceptions
+  </Accordion>
+
+  <Accordion title="Third-Party Cookies" icon="cookie">
+    Must be allowed for authentication.
+
+    **Fix**:
+    1. Settings → Privacy
+    2. Uncheck "Block all cookies"
+    3. Allow from websites you visit
+  </Accordion>
+</AccordionGroup>
+
+## Browser Console Errors
+
+<Tip>
+  **For debugging**, open browser console:
+</Tip>
+
+```bash
+F12 (Windows/Linux)
+Cmd+Option+I (Mac)
+```
+
+### Common Console Errors
+
+| Error Message | Meaning | Fix |
+|--------------|---------|-----|
+| CORS error | Cross-origin blocked | Disable extensions, try incognito |
+| WebSocket failed | Connection issue | Check network, disable VPN |
+| 401 Unauthorized | Session expired | Log out and log back in |
+| Script blocked | Extension interference | Disable ad blockers |
+
+## Network Issues
+
+<AccordionGroup>
+  <Accordion title="Slow Loading" icon="hourglass">
+    **Causes**:
+    - Slow internet connection
+    - Server congestion
+    - Large files being processed
+
+    **Fixes**:
+    - Check internet speed
+    - Try different time of day
+    - Break large tasks into smaller ones
+  </Accordion>
+
+  <Accordion title="Connection Timeouts" icon="clock">
+    **Causes**:
+    - Unstable internet
+    - Firewall blocking
+    - VPN interference
+
+    **Fixes**:
+    - Use wired connection if possible
+    - Disable VPN temporarily
+    - Check firewall settings
+  </Accordion>
+
+  <Accordion title="WebSocket Disconnections" icon="wifi-slash">
+    **Causes**:
+    - Network interruption
+    - Server restart
+    - Browser going to sleep
+
+    **Fixes**:
+    - Refresh page to reconnect
+    - Keep browser tab active
+    - Disable battery saver on mobile
+  </Accordion>
+</AccordionGroup>
+
+## Cache and Cookie Issues
+
+### Clear Cache
+
+<Tabs>
+  <Tab title="Chrome/Edge">
+    ```
+    1. Ctrl+Shift+Delete (Cmd+Shift+Delete on Mac)
+    2. Select "Time range: All time"
+    3. Check: Cached images and files
+    4. Click "Clear data"
+    ```
+  </Tab>
+
+  <Tab title="Firefox">
+    ```
+    1. Ctrl+Shift+Delete
+    2. Time range: Everything
+    3. Check: Cache
+    4. Click "Clear Now"
+    ```
+  </Tab>
+
+  <Tab title="Safari">
+    ```
+    1. Safari → Preferences
+    2. Privacy tab
+    3. Click "Manage Website Data"
+    4. Select happycapy.ai
+    5. Click "Remove"
+    ```
+  </Tab>
+</Tabs>
+
+### Clear Cookies
+
+<Warning>
+  **Note**: Clearing cookies will log you out.
+</Warning>
+
+Same process as clearing cache, but check "Cookies" option.
+
+## Extension Recommendations
+
+<CardGroup cols={2}>
+  <Card title="✅ Safe Extensions" icon="check">
+    These typically don't cause issues:
+    - Password managers (LastPass, 1Password)
+    - Grammar checkers (Grammarly)
+    - Screenshot tools
+    - Bookmarking tools
+  </Card>
+
+  <Card title="⚠️ Problem Extensions" icon="triangle-exclamation">
+    These often cause issues:
+    - Translation plugins
+    - Ad blockers (sometimes)
+    - Script blockers (NoScript, etc.)
+    - Privacy extensions (too strict settings)
+  </Card>
+</CardGroup>
+
+## Testing in Clean Environment
+
+If you're experiencing persistent issues:
+
+<Steps>
+  <Step title="Use Incognito/Private Mode">
+    This disables most extensions and uses default settings.
+
+    **Chrome/Edge**: Ctrl+Shift+N
+    **Firefox**: Ctrl+Shift+P
+    **Safari**: Cmd+Shift+N
+  </Step>
+
+  <Step title="Test on Different Browser">
+    Try a different browser to isolate the issue.
+
+    Recommended: Chrome (if not already using it)
+  </Step>
+
+  <Step title="Test on Different Device">
+    If possible, try on another computer or phone.
+
+    Helps determine if issue is device-specific.
+  </Step>
+
+  <Step title="Test on Different Network">
+    Switch from WiFi to mobile data (or vice versa).
+
+    Rules out network-specific blocks.
+  </Step>
+</Steps>
+
+## When to Report Browser Bugs
+
+<Info>
+  **Report if**:
+</Info>
+
+- Issue persists in clean environment (incognito, no extensions)
+- Happens across multiple devices
+- Started after a HappyCapy update
+- Specific error messages appear consistently
+- Other users report same issue in Discord
+
+### How to Report
+
+Include this information:
+
+1. **Browser**: Name and version
+2. **OS**: Operating system and version
+3. **Steps to reproduce**: Exact steps that cause the issue
+4. **Console errors**: Screenshot of browser console (F12)
+5. **Expected vs actual**: What should happen vs what does happen
+
+## Quick Fixes Checklist
+
+<Note>
+  Try these in order:
+
+  - [ ] Disable translation extensions
+  - [ ] Turn off auto-translate
+  - [ ] Hard refresh (Ctrl+Shift+R)
+  - [ ] Clear cache and cookies
+  - [ ] Disable all extensions
+  - [ ] Try incognito mode
+  - [ ] Try different browser
+  - [ ] Check internet connection
+  - [ ] Log out and back in
+  - [ ] Contact support if still not working
+</Note>
+
+## Need More Help?
+
+<CardGroup cols={2}>
+  <Card
+    title="Common Issues"
+    icon="list"
+    href="/troubleshooting/common-issues"
+  >
+    Other frequent problems
+  </Card>
+  <Card
+    title="API Errors"
+    icon="code"
+    href="/troubleshooting/api-errors"
+  >
+    API-related issues
+  </Card>
+  <Card
+    title="Join Discord"
+    icon="discord"
+    href="https://discord.gg/N3vdDbvsF8"
+  >
+    Community support
+  </Card>
+  <Card
+    title="Technical Docs"
+    icon="microchip"
+    href="/technical/architecture"
+  >
+    How it works
+  </Card>
+</CardGroup>

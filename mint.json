@@ -1,0 +1,107 @@
+{
+  "name": "HappyCapy",
+  "logo": {
+    "dark": "/logo/dark.svg",
+    "light": "/logo/light.svg"
+  },
+  "favicon": "/favicon.png",
+  "colors": {
+    "primary": "#10b981",
+    "light": "#34d399",
+    "dark": "#059669",
+    "anchors": {
+      "from": "#10b981",
+      "to": "#34d399"
+    }
+  },
+  "topbarLinks": [
+    {
+      "name": "Community",
+      "url": "https://discord.gg/N3vdDbvsF8"
+    }
+  ],
+  "topbarCtaButton": {
+    "name": "Get Started",
+    "url": "https://happycapy.ai"
+  },
+  "tabs": [
+    {
+      "name": "API Reference",
+      "url": "api-reference"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "Discord Community",
+      "icon": "discord",
+      "url": "https://discord.gg/N3vdDbvsF8"
+    },
+    {
+      "name": "Website",
+      "icon": "globe",
+      "url": "https://happycapy.ai"
+    },
+    {
+      "name": "Book a Demo",
+      "icon": "calendar",
+      "url": "https://calendly.com/trickle-booking/happycapy-walkthrough"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Getting Started",
+      "pages": [
+        "introduction",
+        "quickstart",
+        "pricing"
+      ]
+    },
+    {
+      "group": "Core Concepts",
+      "pages": [
+        "concepts/what-is-happycapy",
+        "concepts/agent-native-computer",
+        "concepts/philosophy"
+      ]
+    },
+    {
+      "group": "Features",
+      "pages": [
+        "features/overview",
+        "features/image-and-video",
+        "features/document-processing",
+        "features/web-development",
+        "features/writing-and-research",
+        "features/automation"
+      ]
+    },
+    {
+      "group": "Troubleshooting",
+      "pages": [
+        "troubleshooting/common-issues",
+        "troubleshooting/prompt-too-long",
+        "troubleshooting/api-errors",
+        "troubleshooting/browser-issues"
+      ]
+    },
+    {
+      "group": "Technical",
+      "pages": [
+        "technical/architecture",
+        "technical/models-and-routing",
+        "technical/mcp-and-skills",
+        "technical/limitations"
+      ]
+    },
+    {
+      "group": "API Reference",
+      "pages": [
+        "api-reference/introduction"
+      ]
+    }
+  ],
+  "footerSocials": {
+    "discord": "https://discord.gg/N3vdDbvsF8",
+    "website": "https://happycapy.ai"
+  }
+}

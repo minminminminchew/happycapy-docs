@@ -1,0 +1,310 @@
+---
+title: 'Common Issues'
+description: 'Quick solutions to frequent problems'
+---
+
+## Quick Troubleshooting Guide
+
+<AccordionGroup>
+  <Accordion title='"Prompt Too Long" Error' icon="triangle-exclamation">
+    **Problem**: Your input exceeds the model's context window limit.
+
+    **Quick Fixes**:
+    1. Break your task into smaller chunks
+    2. Remove unnecessary background information
+    3. Summarize long documents first, then work with the summary
+    4. Start a new session if conversation history is too long
+
+    [Read detailed guide →](/troubleshooting/prompt-too-long)
+  </Accordion>
+
+  <Accordion title="API 400 Error When Switching Models" icon="x-circle">
+    **Problem**: Switching models mid-conversation causes incompatibility.
+
+    **Solutions**:
+    1. Run `/compact` before switching models
+    2. Start a new desktop/conversation with desired model
+    3. Don't switch models within the same conversation
+
+    [Learn more →](/troubleshooting/api-errors)
+  </Accordion>
+
+  <Accordion title="Page Display Issues / Login Problems" icon="browser">
+    **Problem**: Browser translation plugin interfering with the page.
+
+    **Fix**:
+    1. Disable browser translation plugin (Google Translate, immersive-translate, etc.)
+    2. Turn off automatic page translation
+    3. Refresh the page
+
+    [Browser troubleshooting →](/troubleshooting/browser-issues)
+  </Accordion>
+
+  <Accordion title="Mobile Browser Freezing (iOS Chrome)" icon="mobile">
+    **Problem**: Page freezes after AI response on mobile.
+
+    **Workaround**:
+    1. Request "Desktop Site" in browser settings
+    2. Or use Safari instead of Chrome on iOS
+
+    **Status**: Known issue, fix in progress
+  </Accordion>
+
+  <Accordion title="Task Times Out / Connection Lost" icon="clock">
+    **Problem**: Long-running tasks timeout due to API limits.
+
+    **Solutions**:
+    1. Break task into smaller steps
+    2. For large file generation, create in sections
+    3. Save progress frequently
+    4. Use automation feature for long-running tasks
+
+    **Note**: This is a general LLM limitation, not specific to HappyCapy
+  </Accordion>
+
+  <Accordion title="File Upload Not Working" icon="upload">
+    **Problem**: Can't upload files or files not processing.
+
+    **Checks**:
+    1. File size under limit (check your plan)
+    2. File format is supported
+    3. Stable internet connection
+    4. Try refreshing the page
+
+    **If persists**: Contact support with error details
+  </Accordion>
+
+  <Accordion title="Can't Access External Service (Gmail, Notion, etc.)" icon="plug">
+    **Problem**: MCP server integration not working.
+
+    **Solutions**:
+    1. Check if MCP server is configured in settings
+    2. Verify OAuth tokens are valid
+    3. Re-authenticate with the service
+    4. Check service-specific documentation
+
+    [MCP setup guide →](/technical/mcp-and-skills)
+  </Accordion>
+
+  <Accordion title="Credits Running Low" icon="coins">
+    **Problem**: Running out of Claude Code credits on Pro plan.
+
+    **Options**:
+    1. Purchase add-on credits (+750/$10, +1500/$20)
+    2. Upgrade to Max plan for unlimited usage
+    3. Optimize usage by being more specific in requests
+
+    [View pricing →](/pricing)
+  </Accordion>
+</AccordionGroup>
+
+## Error Messages Explained
+
+<Tabs>
+  <Tab title="Context Errors">
+    ### "Prompt Too Long"
+    **Meaning**: Input exceeds context window
+
+    **Cause**: Long conversation history + large input
+
+    **Fix**: Compact context or start new session
+
+    [Detailed guide →](/troubleshooting/prompt-too-long)
+
+    ---
+
+    ### "Context Compaction Required"
+    **Meaning**: Auto-compression needed
+
+    **Cause**: Conversation too long
+
+    **Action**: Accept compaction or start fresh
+  </Tab>
+
+  <Tab title="API Errors">
+    ### "API Error 400"
+    **Meaning**: Bad request format
+
+    **Common Cause**: Model switching incompatibility
+
+    **Fix**: Run `/compact` or start new conversation
+
+    ---
+
+    ### "API Error 429"
+    **Meaning**: Rate limit exceeded
+
+    **Cause**: Too many requests too quickly
+
+    **Fix**: Wait a moment, then try again
+
+    ---
+
+    ### "API Error 500"
+    **Meaning**: Server error
+
+    **Cause**: Temporary API issue
+
+    **Fix**: Wait and retry (usually resolves quickly)
+  </Tab>
+
+  <Tab title="Connection Errors">
+    ### "Connection Timeout"
+    **Meaning**: Task took too long
+
+    **Cause**: Complex operation or slow API
+
+    **Fix**: Break into smaller steps
+
+    ---
+
+    ### "WebSocket Disconnected"
+    **Meaning**: Lost real-time connection
+
+    **Cause**: Network interruption
+
+    **Fix**: Refresh page to reconnect
+
+    ---
+
+    ### "Session Expired"
+    **Meaning**: Login session ended
+
+    **Cause**: Inactivity or token expiration
+
+    **Fix**: Log in again
+  </Tab>
+</Tabs>
+
+## Performance Tips
+
+<CardGroup cols={2}>
+  <Card title="Optimize Requests" icon="gauge-high">
+    **Be specific and concise**:
+    - Include necessary details only
+    - Avoid repeating context
+    - Use references ("the file above")
+  </Card>
+
+  <Card title="Manage Context" icon="list">
+    **Keep conversations focused**:
+    - Start new chat for new topics
+    - Use `/compact` for long conversations
+    - Clear history when changing direction
+  </Card>
+
+  <Card title="File Handling" icon="file">
+    **Work efficiently with files**:
+    - Upload only necessary files
+    - Use compressed formats when possible
+    - Work with summaries for large documents
+  </Card>
+
+  <Card title="Model Selection" icon="brain">
+    **Choose right model**:
+    - Claude for complex tasks
+    - Smaller models for simple tasks
+    - Don't switch mid-conversation
+  </Card>
+</CardGroup>
+
+## When to Contact Support
+
+<Warning>
+  **Contact support if**:
+</Warning>
+
+- Error persists after trying solutions
+- Billing or account issues
+- Bug reports with reproducible steps
+- Feature requests and feedback
+- Security concerns
+
+### How to Get Help
+
+<Steps>
+  <Step title="Check Documentation">
+    Most issues have solutions in this documentation.
+  </Step>
+
+  <Step title="Search Discord">
+    Someone may have solved your issue already.
+
+    [Join Discord →](https://discord.gg/N3vdDbvsF8)
+  </Step>
+
+  <Step title="Ask Community">
+    Post in #support channel with:
+    - Clear description of issue
+    - Steps to reproduce
+    - Screenshots if helpful
+  </Step>
+
+  <Step title="Contact Support">
+    For urgent issues (Max plan users get priority support):
+    - Email: support@happycapy.ai
+    - Discord: Direct message staff
+  </Step>
+</Steps>
+
+## Prevention Best Practices
+
+<Tip>
+  **Prevent issues before they happen**:
+</Tip>
+
+<AccordionGroup>
+  <Accordion title="Save Your Work" icon="floppy-disk">
+    - Download important files regularly
+    - Export results as you go
+    - Use version control for code projects
+    - Screenshot important outputs
+  </Accordion>
+
+  <Accordion title="Plan Large Projects" icon="map">
+    - Break into phases
+    - Test approach with small example first
+    - Save progress between steps
+    - Document your workflow
+  </Accordion>
+
+  <Accordion title="Monitor Resources" icon="gauge">
+    - Check credit usage (Pro plan)
+    - Monitor sandbox storage
+    - Clear old files periodically
+    - Optimize file sizes
+  </Accordion>
+
+  <Accordion title="Stay Updated" icon="bell">
+    - Follow announcements in Discord
+    - Check for new features
+    - Read release notes
+    - Update bookmarked documentation
+  </Accordion>
+</AccordionGroup>
+
+## Still Need Help?
+
+<CardGroup cols={3}>
+  <Card
+    title="Detailed Guides"
+    icon="book"
+    href="/troubleshooting/prompt-too-long"
+  >
+    In-depth troubleshooting
+  </Card>
+  <Card
+    title="Discord Community"
+    icon="discord"
+    href="https://discord.gg/N3vdDbvsF8"
+  >
+    Get help from community
+  </Card>
+  <Card
+    title="Technical Docs"
+    icon="code"
+    href="/technical/architecture"
+  >
+    Understand how it works
+  </Card>
+</CardGroup>

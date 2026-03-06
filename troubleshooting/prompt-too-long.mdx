@@ -1,0 +1,422 @@
+---
+title: '"Prompt Too Long" Error'
+description: 'Understanding and fixing context window limits'
+---
+
+## What Does "Prompt Too Long" Mean?
+
+<Info>
+  This error means your input (including conversation history) exceeds the model's **context window limit**.
+</Info>
+
+### Understanding Context Windows
+
+Every AI model has a maximum amount of text it can process at once, called the "context window." This includes:
+
+- Your current message
+- All previous messages in the conversation
+- System instructions
+- Any files or documents you've shared
+
+```mermaid
+graph LR
+    A[Your Message] --> D[Total Context]
+    B[Conversation History] --> D
+    C[System Instructions] --> D
+    D --> E{Within Limit?}
+    E -->|Yes| F[Process Request]
+    E -->|No| G[Prompt Too Long Error]
+```
+
+## Context Window Limits
+
+<Note>
+  **Current Model Limits**:
+</Note>
+
+| Model | Context Window | Approximate Equivalent |
+|-------|---------------|------------------------|
+| Claude 3.5 Sonnet | 200K tokens | ~150K words / ~50万汉字 |
+| GPT-4 Turbo | 128K tokens | ~96K words / ~32万汉字 |
+| Claude 3 Haiku | 200K tokens | ~150K words / ~50万汉字 |
+
+<Tip>
+  1 token ≈ 0.75 words in English ≈ 0.4 characters in Chinese
+</Tip>
+
+## Common Causes
+
+<AccordionGroup>
+  <Accordion title="1. Long Conversation History" icon="comments">
+    **Scenario**: You've had an extended conversation with many back-and-forth messages.
+
+    **Why it happens**: Every previous message is included in the context.
+
+    **Example**:
+    - 50 messages × average 1000 tokens = 50,000 tokens
+    - Add your new 500 token message
+    - Add system context (10,000 tokens)
+    - Total: 60,500 tokens (getting close to limits)
+  </Accordion>
+
+  <Accordion title="2. Large Document Uploads" icon="file">
+    **Scenario**: You upload a long document or multiple files.
+
+    **Why it happens**: File contents are added to context.
+
+    **Example**:
+    - Upload 100-page PDF
+    - PDF might be 50,000+ tokens
+    - Conversation history: 30,000 tokens
+    - Total: Exceeds limit
+  </Accordion>
+
+  <Accordion title="3. Repeated Context" icon="repeat">
+    **Scenario**: You paste the same information multiple times.
+
+    **Why it happens**: Each paste adds to the context.
+
+    **Example**:
+    - Paste long code file: 10,000 tokens
+    - Make change, paste again: +10,000 tokens
+    - Repeat 3 times: 30,000 tokens (unnecessary duplication)
+  </Accordion>
+
+  <Accordion title="4. Verbose Responses" icon="message">
+    **Scenario**: AI generates very long, detailed responses.
+
+    **Why it happens**: Output also counts toward context.
+
+    **Example**:
+    - Your question: 100 tokens
+    - AI response: 15,000 tokens
+    - Multiple such exchanges quickly fill context
+  </Accordion>
+</AccordionGroup>
+
+## Solutions
+
+### 🎯 Quick Fixes
+
+<Steps>
+  <Step title="Start a New Conversation">
+    **Fastest solution**: Begin a fresh chat.
+
+    - Click "New Chat" or equivalent
+    - Copy only essential context if needed
+    - Continue your work in the new session
+
+    **Best for**: When you're done with current topic
+  </Step>
+
+  <Step title="Use /compact Command">
+    **HappyCapy feature**: Compress conversation history.
+
+    ```bash
+    /compact
+    ```
+
+    This automatically summarizes and reduces context while preserving important information.
+
+    **Best for**: Continuing current conversation
+  </Step>
+
+  <Step title="Remove Unnecessary Context">
+    - Don't repeat information
+    - Reference previous messages: "Use the file from earlier"
+    - Delete large attachments after they're processed
+
+    **Best for**: Ongoing projects
+  </Step>
+</Steps>
+
+### 📋 Breaking Down Large Tasks
+
+<CardGroup cols={2}>
+  <Card title="Strategy 1: Sequential Steps" icon="list-ol">
+    **Instead of**:
+    "Analyze these 5 documents, create a report with charts, design a presentation, and write an executive summary"
+
+    **Try**:
+    1. "Analyze document 1"
+    2. "Now document 2"
+    3. "Summarize findings so far"
+    4. "Create charts from summary"
+    5. "Build presentation"
+  </Card>
+
+  <Card title="Strategy 2: Summarize First" icon="compress">
+    **For large documents**:
+
+    1. "Summarize this document (key points only)"
+    2. Work with the summary instead of full text
+    3. Reference summary in subsequent requests
+
+    **Saves**: 90% of context space
+  </Card>
+
+  <Card title="Strategy 3: Extract Relevant Parts" icon="scissors">
+    **Don't upload everything**:
+
+    1. Identify what you actually need
+    2. Extract just those sections
+    3. Upload only relevant parts
+
+    **Example**: Instead of full 50-page manual, extract the 2 pages about your specific issue
+  </Card>
+
+  <Card title="Strategy 4: Use Multiple Sessions" icon="folder-tree">
+    **For complex projects**:
+
+    1. Session 1: Research and planning
+    2. Session 2: Implementation (reference findings)
+    3. Session 3: Refinement and polish
+
+    **Benefit**: Each session stays manageable
+  </Card>
+</CardGroup>
+
+### 🛠️ Advanced Techniques
+
+<Tabs>
+  <Tab title="Document Chunking">
+    **For processing large documents**:
+
+    ```markdown
+    1. Split document into sections
+    2. Process each section separately
+    3. Combine insights
+
+    Example:
+    - "Analyze pages 1-10 of the document"
+    - "Now pages 11-20"
+    - "Combine the analyses and summarize"
+    ```
+
+    **Tools**: HappyCapy can help split documents automatically
+  </Tab>
+
+  <Tab title="Progressive Loading">
+    **For data analysis**:
+
+    ```markdown
+    1. Start with sample data (first 100 rows)
+    2. Develop analysis approach
+    3. Apply to full dataset in batches
+
+    Example:
+    - "Test this analysis on sample.csv"
+    - "Looks good, now run on full data"
+    - HappyCapy processes in manageable chunks
+    ```
+  </Tab>
+
+  <Tab title="Context Pruning">
+    **Manually manage context**:
+
+    - **Be concise**: "Use previous result" instead of repasting it
+    - **Reference, don't repeat**: "The blue design from earlier"
+    - **Explicit cleanup**: "Forget the CSV data, we're done with that"
+  </Tab>
+</Tabs>
+
+## HappyCapy's Automatic Context Management
+
+<Note>
+  HappyCapy has built-in features to help manage context:
+</Note>
+
+### Auto-Compaction
+
+When conversation approaches limits, HappyCapy offers to automatically compress history:
+
+```
+⚠️ Context approaching limit
+Would you like to compact the conversation?
+[Compact] [New Chat]
+```
+
+**What happens**:
+- Earlier messages are summarized
+- Important information is preserved
+- Context space is freed
+- Conversation continues seamlessly
+
+### Intelligent Chunking
+
+For large tasks, HappyCapy automatically suggests breaking them down:
+
+```
+💡 This task is quite large.
+I recommend we approach it in steps:
+1. First...
+2. Then...
+3. Finally...
+
+Shall we proceed this way?
+```
+
+## Prevention Tips
+
+<Warning>
+  **Prevent context issues before they happen**:
+</Warning>
+
+<CardGroup cols={2}>
+  <Card title="Plan Conversations" icon="sitemap">
+    - Know when to start fresh
+    - One conversation per project/topic
+    - Use descriptive first message
+  </Card>
+
+  <Card title="Be Concise" icon="minimize">
+    - Include necessary details only
+    - Don't paste entire files if excerpts suffice
+    - Use references instead of repetition
+  </Card>
+
+  <Card title="Regular Compaction" icon="compress">
+    - Run `/compact` proactively
+    - Especially for long projects
+    - Before adding large documents
+  </Card>
+
+  <Card title="Export Progress" icon="download">
+    - Download interim results
+    - Start new session with fresh context
+    - Reference exported files as needed
+  </Card>
+</CardGroup>
+
+## Understanding Token Usage
+
+<Tip>
+  **Want to estimate tokens?**
+
+  Rough guidelines:
+  - English: 1 word ≈ 1.3 tokens
+  - Chinese: 1 character ≈ 2-3 tokens
+  - Code: Varies widely (1-2 tokens per line average)
+  - Images: Depends on resolution (several thousand tokens)
+</Tip>
+
+### What Consumes Most Tokens?
+
+| Item | Typical Size | Example |
+|------|-------------|---------|
+| Short message | 50-200 tokens | "Create a simple website" |
+| Medium message | 200-1000 tokens | Detailed instructions with examples |
+| Code file | 500-5000 tokens | Typical source file |
+| PDF page | 300-800 tokens | Text-heavy page |
+| Image | 1000-5000 tokens | Analyzed by vision model |
+| Full conversation (50 msgs) | 50,000+ tokens | Extended back-and-forth |
+
+## When the Error Persists
+
+If you've tried solutions and still get the error:
+
+<Steps>
+  <Step title="Check Message Size">
+    Is your single message extremely long?
+
+    **Solution**: Break the message into smaller parts
+  </Step>
+
+  <Step title="Verify Model Selection">
+    Are you using a model with smaller context window?
+
+    **Solution**: Switch to Claude 3.5 Sonnet (200K context)
+  </Step>
+
+  <Step title="Start Completely Fresh">
+    New browser session, clear history
+
+    **Solution**: Ensures no lingering context issues
+  </Step>
+
+  <Step title="Contact Support">
+    If issue persists with minimal context
+
+    **Action**: Report with details (model, approximate message sizes)
+  </Step>
+</Steps>
+
+## Real-World Examples
+
+<AccordionGroup>
+  <Accordion title="✅ Good: Research Paper" icon="check">
+    **Approach**:
+    1. "Research AI ethics and create an outline"
+    2. "Write introduction section"
+    3. "Now the methodology section"
+    4. "Compile sections into final paper"
+
+    **Result**: Manageable context, successful completion
+  </Accordion>
+
+  <Accordion title="✅ Good: Data Analysis" icon="check">
+    **Approach**:
+    1. "Analyze sample of sales data (first 100 rows)"
+    2. "Approach looks good, apply to full dataset"
+    3. "Create visualizations"
+    4. **New session**: "Using previous analysis (summary), create report"
+
+    **Result**: Each step within limits
+  </Accordion>
+
+  <Accordion title="❌ Bad: Everything at Once" icon="xmark">
+    **Approach**:
+    "Here are 10 PDFs, 5 CSV files, and 3 Word documents. Analyze everything, create a comprehensive report with charts, build a dashboard, write executive summary, design presentation, and generate social media posts"
+
+    **Result**: Context explosion, "Prompt Too Long" error
+
+    **Better**: Break into 10+ smaller tasks
+  </Accordion>
+</AccordionGroup>
+
+## Quick Reference Card
+
+<Note>
+  **Save this workflow**:
+
+  1. ✅ **Start** → Be specific and concise
+  2. ✅ **Large task** → Break into steps
+  3. ✅ **Long conversation** → Run `/compact`
+  4. ✅ **New topic** → Start new chat
+  5. ✅ **Big document** → Summarize first, then work with summary
+  6. ✅ **Multiple files** → Process sequentially, not all at once
+  7. ✅ **Error occurs** → Start fresh session with minimal essential context
+</Note>
+
+## Need More Help?
+
+<CardGroup cols={2}>
+  <Card
+    title="Common Issues"
+    icon="list"
+    href="/troubleshooting/common-issues"
+  >
+    Other frequent problems
+  </Card>
+  <Card
+    title="Join Discord"
+    icon="discord"
+    href="https://discord.gg/N3vdDbvsF8"
+  >
+    Get community support
+  </Card>
+  <Card
+    title="Technical Details"
+    icon="microchip"
+    href="/technical/architecture"
+  >
+    How HappyCapy works
+  </Card>
+  <Card
+    title="Best Practices"
+    icon="star"
+    href="/quickstart"
+  >
+    Tips for success
+  </Card>
+</CardGroup>

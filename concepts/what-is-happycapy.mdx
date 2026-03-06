@@ -1,0 +1,224 @@
+---
+title: 'What is HappyCapy?'
+description: 'Understanding the HappyCapy platform'
+---
+
+## An Agent-Native Computer
+
+HappyCapy is fundamentally different from traditional software:
+
+<Tabs>
+  <Tab title="Traditional Computer">
+    **Software-Centric**
+
+    - You install applications
+    - You learn how to use each app
+    - You perform manual steps
+    - Each tool is separate
+
+    **Example**: To create a presentation:
+    1. Open PowerPoint
+    2. Learn the interface
+    3. Manually design each slide
+    4. Format text and images
+    5. Save and export
+  </Tab>
+
+  <Tab title="Agent-Native Computer">
+    **Intent-Centric**
+
+    - You describe what you want
+    - AI understands your intent
+    - AI uses tools automatically
+    - Everything works together
+
+    **Example**: To create a presentation:
+    1. Tell HappyCapy: "Create a 5-slide presentation about climate change"
+    2. Done! (Review and refine if needed)
+  </Tab>
+</Tabs>
+
+## Core Concepts
+
+<CardGroup cols={2}>
+  <Card title="Natural Language Interface" icon="comments">
+    No commands, no syntax. Just talk naturally about what you want to accomplish.
+  </Card>
+
+  <Card title="Autonomous Execution" icon="robot">
+    HappyCapy figures out HOW to do things. You focus on WHAT you want.
+  </Card>
+
+  <Card title="Integrated Capabilities" icon="puzzle-piece">
+    All tools work together seamlessly. No switching between apps.
+  </Card>
+
+  <Card title="Cloud-Based" icon="cloud">
+    Everything runs in the browser. No installation, no local setup.
+  </Card>
+</CardGroup>
+
+## How It Works
+
+<Steps>
+  <Step title="You Describe Your Goal">
+    Use natural language to explain what you want to create or accomplish.
+
+    Example: "Create a poster for my coffee shop's grand opening"
+  </Step>
+
+  <Step title="HappyCapy Plans">
+    The AI analyzes your request and determines:
+    - What tools to use
+    - What steps to take
+    - What information it needs
+  </Step>
+
+  <Step title="HappyCapy Executes">
+    The AI autonomously:
+    - Uses appropriate tools (image generation, code editor, document processor, etc.)
+    - Creates files and resources
+    - Combines multiple capabilities if needed
+  </Step>
+
+  <Step title="You Review & Refine">
+    Review the result. Ask for changes if needed:
+    - "Make the title bigger"
+    - "Use a different color scheme"
+    - "Add contact information"
+  </Step>
+</Steps>
+
+## Under the Hood
+
+<Info>
+  HappyCapy is powered by **Claude Code** via the Claude Agent SDK, running on cloud VMs.
+</Info>
+
+```mermaid
+graph LR
+    A[Your Message] --> B[AI Gateway]
+    B --> C[Claude Agent SDK]
+    C --> D[Tool Execution]
+    D --> E[Result]
+    E --> A
+```
+
+### Key Components
+
+<AccordionGroup>
+  <Accordion title="Claude Code" icon="brain">
+    The AI brain powered by Anthropic's Claude models. Understands your intent and makes intelligent decisions about how to fulfill requests.
+  </Accordion>
+
+  <Accordion title="Sandbox Environment" icon="cube">
+    Isolated cloud environment where all work happens. Each user gets their own workspace with:
+    - File system
+    - Terminal access
+    - Network capabilities
+    - Safe isolation from local machine
+  </Accordion>
+
+  <Accordion title="Skills System" icon="puzzle-piece">
+    Modular capabilities that extend what HappyCapy can do:
+    - 80+ pre-installed skills
+    - Custom skills can be added
+    - Skills = specialized knowledge + tools
+  </Accordion>
+
+  <Accordion title="MCP Servers" icon="server">
+    Model Context Protocol servers connect HappyCapy to external services:
+    - GitHub, Notion, Slack integrations
+    - Memory and knowledge graphs
+    - Third-party API access
+  </Accordion>
+</AccordionGroup>
+
+## Why "Agent-Native"?
+
+<Tip>
+  **Agent-Native** means the computer is designed from the ground up for AI agents, not adapted from traditional software.
+</Tip>
+
+Traditional computers were built for humans to operate software directly:
+- Software → User → Result
+
+Agent-native computers are built for AI to operate on behalf of humans:
+- Intent → AI Agent → Result
+
+This fundamental difference enables:
+
+<CardGroup cols={2}>
+  <Card title="Zero Learning Curve" icon="graduation-cap">
+    No tutorials, no manuals. If you can describe it, you can do it.
+  </Card>
+
+  <Card title="Infinite Flexibility" icon="wand-magic-sparkles">
+    Not limited to predefined features. AI can combine tools creatively.
+  </Card>
+
+  <Card title="Natural Iteration" icon="arrows-rotate">
+    Refine results through conversation, not menus and settings.
+  </Card>
+
+  <Card title="Continuous Improvement" icon="chart-line">
+    As AI improves, the computer gets more capable automatically.
+  </Card>
+</CardGroup>
+
+## What HappyCapy Is NOT
+
+<Warning>
+  Common misconceptions:
+</Warning>
+
+| ❌ NOT | ✅ ACTUALLY |
+|--------|------------|
+| A chatbot | A full computer that responds to natural language |
+| Just for developers | Designed for everyone, regardless of technical skill |
+| A single tool (like Photoshop or Word) | An integrated platform with many capabilities |
+| Limited to predefined tasks | Can handle novel, creative requests |
+| Replace all your apps | Works alongside your existing tools |
+
+## The HappyCapy Vision
+
+<Note>
+  **Mission**: Make AI accessible to everyone, without anxiety, without barriers.
+
+  **Goal**: Enable anyone to accomplish complex tasks through natural conversation, without needing to learn software or coding.
+
+  **Philosophy**: Technology should adapt to humans, not the other way around.
+</Note>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card
+    title="Agent-Native Computer Explained"
+    icon="computer"
+    href="/concepts/agent-native-computer"
+  >
+    Deep dive into the concept
+  </Card>
+  <Card
+    title="Philosophy"
+    icon="lightbulb"
+    href="/concepts/philosophy"
+  >
+    Why we built HappyCapy this way
+  </Card>
+  <Card
+    title="Features Overview"
+    icon="stars"
+    href="/features/overview"
+  >
+    What can HappyCapy do?
+  </Card>
+  <Card
+    title="Quick Start"
+    icon="rocket"
+    href="/quickstart"
+  >
+    Try it yourself
+  </Card>
+</CardGroup>

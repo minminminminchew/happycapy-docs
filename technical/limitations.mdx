@@ -1,0 +1,36 @@
+---
+title: 'Known Limitations'
+description: 'Technical constraints and workarounds'
+---
+
+## Current Limitations
+
+<AccordionGroup>
+  <Accordion title="Context Windows" icon="text">
+    Model-specific limits (200K tokens for Claude)
+
+    **Workaround**: Use `/compact` or start new session
+  </Accordion>
+
+  <Accordion title="Task Timeouts" icon="clock">
+    Long-running tasks may timeout
+
+    **Workaround**: Break into smaller steps
+  </Accordion>
+
+  <Accordion title="Session Independence" icon="window">
+    No cross-session memory by default
+
+    **Workaround**: Enable Memory MCP
+  </Accordion>
+
+  <Accordion title="Model Switching" icon="shuffle">
+    Can cause errors mid-conversation
+
+    **Workaround**: Run `/compact` first or start fresh
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  See [Troubleshooting](/troubleshooting/common-issues) for solutions.
+</Note>

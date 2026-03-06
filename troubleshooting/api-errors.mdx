@@ -1,0 +1,365 @@
+---
+title: 'API Errors'
+description: 'Troubleshooting API-related issues'
+---
+
+## Common API Errors
+
+### API Error 400: Bad Request
+
+<Warning>
+  **Most Common Cause**: Switching models mid-conversation
+</Warning>
+
+**Problem**: Different AI models use incompatible context formats. When you switch models during a conversation, the new model can't process the old context.
+
+**Solutions**:
+
+<Steps>
+  <Step title="Option 1: Compact Before Switching">
+    Run the `/compact` command before switching models:
+
+    ```bash
+    /compact
+    ```
+
+    This compresses the context into a format compatible with other models.
+  </Step>
+
+  <Step title="Option 2: Start New Conversation">
+    - Start a new desktop/conversation
+    - Select the desired model from the start
+    - Continue your work in the new session
+  </Step>
+
+  <Step title="Option 3: Don't Switch Models">
+    **Best practice**: Choose your model at the beginning and stick with it for the entire conversation.
+  </Step>
+</Steps>
+
+**Why This Happens**:
+
+```mermaid
+graph TD
+    A[Start with Claude] --> B[Conversation History in Claude Format]
+    B --> C[Switch to GPT-4]
+    C --> D[GPT-4 Can't Parse Claude Context]
+    D --> E[API 400 Error]
+
+    style E fill:#e74c3c
+```
+
+### API Error 429: Rate Limit Exceeded
+
+**Problem**: Too many requests in a short time period.
+
+<Info>
+  **Rate limits protect server stability and ensure fair access for all users.**
+</Info>
+
+**Solutions**:
+
+<CardGroup cols={2}>
+  <Card title="Wait and Retry" icon="clock">
+    Wait 30-60 seconds before trying again. Rate limits reset quickly.
+  </Card>
+
+  <Card title="Slow Down Requests" icon="gauge">
+    If you're making rapid-fire requests, add pauses between them.
+  </Card>
+
+  <Card title="Check Plan Limits" icon="file-contract">
+    Verify your plan's rate limits. Upgrade if you need higher limits.
+  </Card>
+
+  <Card title="Batch Operations" icon="layer-group">
+    Instead of many small requests, combine into fewer larger requests.
+  </Card>
+</CardGroup>
+
+**Typical Rate Limits**:
+
+| Plan | Requests/Minute | Requests/Hour |
+|------|----------------|---------------|
+| Free | 10 | 100 |
+| Pro | 60 | 1000 |
+| Max | 200 | 5000 |
+
+### API Error 500: Internal Server Error
+
+**Problem**: Temporary issue on the server side.
+
+<Note>
+  This is usually a transient error that resolves quickly.
+</Note>
+
+**Solutions**:
+
+1. **Wait 1-2 minutes** and try again
+2. **Refresh the page** if error persists
+3. **Check status**: Visit status.happycapy.ai (if available)
+4. **Report if persistent**: Contact support if error continues >15 minutes
+
+**When to Worry**: Only if the error persists for extended periods or occurs repeatedly.
+
+### API Error 401: Unauthorized
+
+**Problem**: Authentication issue.
+
+**Common Causes**:
+
+<AccordionGroup>
+  <Accordion title="Session Expired" icon="clock">
+    **Fix**: Log out and log back in
+
+    Your login session has timed out (typically after 24-48 hours of inactivity).
+  </Accordion>
+
+  <Accordion title="Invalid API Key" icon="key">
+    **Fix**: Check your API key configuration
+
+    If you're using your own API keys (OpenRouter, etc.), verify they're correct.
+  </Accordion>
+
+  <Accordion title="Account Issue" icon="user">
+    **Fix**: Contact support
+
+    There might be an issue with your account status or subscription.
+  </Accordion>
+</AccordionGroup>
+
+### API Error 402: Payment Required
+
+**Problem**: Credits exhausted or payment issue.
+
+<Warning>
+  Your Pro plan credits have run out, or there's a billing problem.
+</Warning>
+
+**Solutions**:
+
+<CardGroup cols={2}>
+  <Card title="Buy Add-On Credits" icon="coins">
+    Purchase additional credits:
+    - +750 credits for $10
+    - +1,500 credits for $20
+  </Card>
+
+  <Card title="Upgrade to Max" icon="star">
+    Get unlimited usage with Max plan ($167/month)
+  </Card>
+
+  <Card title="Check Billing" icon="credit-card">
+    Verify your payment method is valid and up-to-date
+  </Card>
+
+  <Card title="Contact Support" icon="headset">
+    If billing seems incorrect, reach out for assistance
+  </Card>
+</CardGroup>
+
+### API Error 503: Service Unavailable
+
+**Problem**: Service is temporarily down or under maintenance.
+
+**What This Means**:
+
+- Server is overloaded
+- Scheduled maintenance
+- Temporary outage
+
+**What To Do**:
+
+1. **Check Discord** for announcements
+2. **Wait 5-10 minutes** and retry
+3. **Status page**: Check for known issues
+4. **Report**: If extended outage, notify support
+
+## Preventing API Errors
+
+<Tip>
+  **Best practices to avoid API errors**:
+</Tip>
+
+### Model Selection
+
+<Steps>
+  <Step title="Choose at Start">
+    Select your model when starting a conversation, not mid-way through.
+  </Step>
+
+  <Step title="Stick with It">
+    Use the same model for the entire conversation.
+  </Step>
+
+  <Step title="Compact Before Switching">
+    If you must switch, run `/compact` first.
+  </Step>
+</Steps>
+
+### Request Management
+
+<CardGroup cols={2}>
+  <Card title="Reasonable Pace" icon="gauge-simple">
+    Don't spam requests. Give AI time to respond.
+  </Card>
+
+  <Card title="Monitor Usage" icon="chart-line">
+    Keep track of credit usage (Pro plan).
+  </Card>
+
+  <Card title="Session Hygiene" icon="broom">
+    Log out/in periodically to refresh auth tokens.
+  </Card>
+
+  <Card title="Stable Connection" icon="wifi">
+    Use stable internet to avoid interruptions.
+  </Card>
+</CardGroup>
+
+## Understanding API Status Codes
+
+<Tabs>
+  <Tab title="4xx - Client Errors">
+    **You** (the client) need to fix something.
+
+    - **400**: Bad request format (usually model switching)
+    - **401**: Not authenticated (log in again)
+    - **402**: Payment required (buy credits/upgrade)
+    - **403**: Forbidden (permissions issue)
+    - **404**: Not found (wrong endpoint)
+    - **429**: Too many requests (slow down)
+  </Tab>
+
+  <Tab title="5xx - Server Errors">
+    **Server** has an issue (not your fault).
+
+    - **500**: Internal server error (temporary)
+    - **502**: Bad gateway (infrastructure issue)
+    - **503**: Service unavailable (maintenance/overload)
+    - **504**: Gateway timeout (server took too long)
+
+    **What to do**: Wait and retry. Report if persistent.
+  </Tab>
+</Tabs>
+
+## Advanced Troubleshooting
+
+### Network Issues
+
+<AccordionGroup>
+  <Accordion title="Check Your Connection" icon="wifi">
+    ```bash
+    # Test connection
+    ping happycapy.ai
+    ```
+
+    Poor connection can cause timeouts and errors.
+  </Accordion>
+
+  <Accordion title="Disable VPN" icon="shield">
+    Some VPNs or firewalls may interfere with API calls.
+
+    Try temporarily disabling to test.
+  </Accordion>
+
+  <Accordion title="Browser Extensions" icon="puzzle-piece">
+    Ad blockers or privacy extensions might block requests.
+
+    Try in incognito mode or disable extensions.
+  </Accordion>
+</AccordionGroup>
+
+### Debug Mode
+
+<Tip>
+  **For persistent issues**, capture error details:
+</Tip>
+
+1. Open browser DevTools (F12)
+2. Go to "Console" tab
+3. Reproduce the error
+4. Take screenshot of any red error messages
+5. Share with support
+
+## When to Contact Support
+
+<Warning>
+  **Contact support if**:
+</Warning>
+
+- Error persists after trying solutions
+- Getting multiple different errors
+- Errors started suddenly without changes on your end
+- Billing-related errors (402) that seem incorrect
+- Need urgent assistance (Max plan gets priority)
+
+### Information to Include
+
+When reporting API errors:
+
+<Steps>
+  <Step title="Error Code">
+    Exact error code (e.g., "API Error 400")
+  </Step>
+
+  <Step title="When It Happens">
+    "Every time I switch models" or "Randomly during conversations"
+  </Step>
+
+  <Step title="Steps to Reproduce">
+    Clear sequence that triggers the error
+  </Step>
+
+  <Step title="Screenshots">
+    Console errors, error messages, etc.
+  </Step>
+
+  <Step title="Account Details">
+    Your plan type, username (never share passwords!)
+  </Step>
+</Steps>
+
+## Quick Reference
+
+| Error | Cause | Quick Fix |
+|-------|-------|-----------|
+| 400 | Model switching | `/compact` or new conversation |
+| 401 | Session expired | Log out and back in |
+| 402 | No credits | Buy credits or upgrade |
+| 429 | Rate limit | Wait 60 seconds, retry |
+| 500 | Server error | Wait 2 minutes, retry |
+| 503 | Service down | Check Discord, wait |
+
+## Need More Help?
+
+<CardGroup cols={2}>
+  <Card
+    title="Common Issues"
+    icon="list"
+    href="/troubleshooting/common-issues"
+  >
+    Other frequent problems
+  </Card>
+  <Card
+    title="Prompt Too Long"
+    icon="text-size"
+    href="/troubleshooting/prompt-too-long"
+  >
+    Context window issues
+  </Card>
+  <Card
+    title="Join Discord"
+    icon="discord"
+    href="https://discord.gg/N3vdDbvsF8"
+  >
+    Community support
+  </Card>
+  <Card
+    title="Technical Architecture"
+    icon="microchip"
+    href="/technical/architecture"
+  >
+    How it works
+  </Card>
+</CardGroup>

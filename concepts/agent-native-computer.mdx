@@ -1,0 +1,283 @@
+---
+title: 'Agent-Native Computer'
+description: 'Understanding the paradigm shift'
+---
+
+## The Paradigm Shift
+
+<img src="/images/paradigm-shift.png" alt="Traditional vs Agent-Native" />
+
+### Traditional Computing
+
+```mermaid
+graph TD
+    A[User] --> B[Learn Software]
+    B --> C[Operate Tools]
+    C --> D[Produce Result]
+    D --> E{Satisfied?}
+    E -->|No| B
+    E -->|Yes| F[Done]
+```
+
+**Problems with traditional approach:**
+- High learning curve for each new tool
+- Context switching between applications
+- Manual, repetitive steps
+- Technical knowledge required
+
+### Agent-Native Computing
+
+```mermaid
+graph TD
+    A[User] --> B[Describe Intent]
+    B --> C[AI Understands]
+    C --> D[AI Selects Tools]
+    D --> E[AI Executes]
+    E --> F[Present Result]
+    F --> G{Satisfied?}
+    G -->|No| H[Refine via Conversation]
+    H --> C
+    G -->|Yes| I[Done]
+```
+
+**Benefits of agent-native approach:**
+- Zero learning curve
+- AI handles tool selection and operation
+- Automated execution
+- No technical knowledge needed
+
+## Key Principles
+
+<CardGroup cols={2}>
+  <Card title="Intent Over Operation" icon="bullseye">
+    You describe **what** you want, not **how** to do it.
+
+    **Traditional**: "Open Photoshop → Create new file → Use text tool → Select font → Type text → Apply effects..."
+
+    **Agent-Native**: "Create a poster with bold text saying 'Welcome'"
+  </Card>
+
+  <Card title="Conversational Refinement" icon="comments">
+    Iterate through natural language, not menus and settings.
+
+    **Traditional**: Navigate menus → Find settings → Adjust sliders → Preview → Undo if wrong
+
+    **Agent-Native**: "Make the text bigger" → "Use a different color" → "Add a shadow effect"
+  </Card>
+
+  <Card title="Autonomous Tool Selection" icon="robot">
+    AI chooses the right tools automatically.
+
+    **Traditional**: You must know which app to use for what
+
+    **Agent-Native**: HappyCapy knows whether to use image generation, code editor, document processor, or multiple tools together
+  </Card>
+
+  <Card title="Integrated Workflow" icon="diagram-project">
+    Everything works together seamlessly.
+
+    **Traditional**: Export from App A → Import to App B → Process → Export again
+
+    **Agent-Native**: AI handles the entire pipeline automatically
+  </Card>
+</CardGroup>
+
+## Real-World Examples
+
+<Tabs>
+  <Tab title="Marketing Poster">
+    **Your Request**: "Create a marketing poster for my new coffee shop, The Daily Grind. Use warm colors and include our logo."
+
+    **What HappyCapy Does**:
+    1. Analyzes your request
+    2. Generates image with AI (warm color palette)
+    3. Overlays text with professional typography
+    4. Positions logo appropriately
+    5. Delivers final poster
+
+    **You**: Review and refine ("Make the logo bigger", "Change font", etc.)
+
+    **Traditional Way**: Open Photoshop → Learn layers → Find fonts → Manually design → Adjust colors → Export... (hours of work)
+  </Tab>
+
+  <Tab title="Data Analysis">
+    **Your Request**: "Analyze this sales data CSV and create a report with charts"
+
+    **What HappyCapy Does**:
+    1. Reads the CSV file
+    2. Analyzes data patterns
+    3. Generates appropriate charts (bar, line, pie)
+    4. Creates a formatted report document
+    5. Includes insights and summary
+
+    **You**: Review and ask questions ("What was our best month?", "Show me regional breakdown")
+
+    **Traditional Way**: Import to Excel → Create pivot tables → Make charts → Copy to Word → Format document → Write analysis... (significant effort)
+  </Tab>
+
+  <Tab title="Website Building">
+    **Your Request**: "Build a simple portfolio website with an about section, projects gallery, and contact form"
+
+    **What HappyCapy Does**:
+    1. Generates HTML structure
+    2. Writes CSS for modern styling
+    3. Adds JavaScript for interactivity
+    4. Creates contact form with validation
+    5. Deploys to preview server
+
+    **You**: Review live preview and refine ("Make it more colorful", "Add a testimonials section")
+
+    **Traditional Way**: Learn HTML/CSS/JS → Set up dev environment → Write code → Test → Debug → Deploy... (steep learning curve)
+  </Tab>
+</Tabs>
+
+## The Agent Advantage
+
+<AccordionGroup>
+  <Accordion title="Multi-Tool Orchestration" icon="diagram-project">
+    HappyCapy can combine multiple tools in a single workflow:
+
+    **Example**: "Create a presentation about my product with charts from this data"
+
+    Steps automatically handled:
+    1. Analyze data → Create charts
+    2. Generate presentation slides
+    3. Embed charts in slides
+    4. Add formatted text
+    5. Apply consistent styling
+
+    No manual export/import between tools!
+  </Accordion>
+
+  <Accordion title="Context Awareness" icon="brain">
+    The AI remembers context within a conversation:
+
+    **You**: "Create a logo for my bakery"
+    → HappyCapy creates logo
+
+    **You**: "Now use that logo in a business card design"
+    → HappyCapy remembers the logo and uses it
+
+    **You**: "And create a matching website header"
+    → HappyCapy maintains consistent branding automatically
+  </Accordion>
+
+  <Accordion title="Adaptive Problem Solving" icon="lightbulb">
+    If one approach doesn't work, AI tries alternatives:
+
+    **Example**: File format incompatibility
+    - Traditional: Error message → You must figure out solution
+    - Agent-Native: AI detects issue → Converts format automatically → Continues task
+  </Accordion>
+
+  <Accordion title="Continuous Learning" icon="graduation-cap">
+    As AI models improve, your computer gets smarter:
+
+    - No software updates to install
+    - No new features to learn
+    - Automatically benefits from AI advances
+    - Same natural language interface, more capable results
+  </Accordion>
+</AccordionGroup>
+
+## Limitations & Considerations
+
+<Warning>
+  Agent-native computing is powerful but has limitations:
+</Warning>
+
+<CardGroup cols={2}>
+  <Card title="Requires Clear Intent" icon="bullseye">
+    The more specific your request, the better the result. Vague instructions may need clarification.
+  </Card>
+
+  <Card title="Not Always Deterministic" icon="dice">
+    AI may approach tasks differently each time. Results are generally consistent but not identical.
+  </Card>
+
+  <Card title="Learning from Feedback" icon="comments">
+    First attempt may need refinement. Plan for iteration through conversation.
+  </Card>
+
+  <Card title="Complex Tasks Need Breaking Down" icon="list">
+    Very large projects should be split into smaller, manageable requests.
+  </Card>
+</CardGroup>
+
+## Best Practices
+
+<Steps>
+  <Step title="Start with the End Goal">
+    Describe what you want to achieve, not how to do it.
+
+    ✅ Good: "Create a birthday invitation for a 5-year-old's party"
+    ❌ Less ideal: "Use Canva to make something with balloons"
+  </Step>
+
+  <Step title="Provide Context">
+    Include relevant details to guide the AI.
+
+    ✅ Good: "Create a professional resume for a software engineer with 5 years experience"
+    ❌ Less ideal: "Create a resume"
+  </Step>
+
+  <Step title="Iterate Naturally">
+    Refine through conversation.
+
+    ✅ Good: "Make the header larger" → "Use a darker blue" → "Perfect!"
+    ❌ Less ideal: Starting over from scratch each time
+  </Step>
+
+  <Step title="Ask Questions">
+    HappyCapy can explain and guide you.
+
+    ✅ Good: "What's the best format for this chart?" or "Can you explain what you did?"
+    The AI is a collaborator, not just a tool
+  </Step>
+</Steps>
+
+## The Future is Agent-Native
+
+<Note>
+  Agent-native computing represents the future of human-computer interaction:
+
+  - **Accessibility**: Technology that anyone can use
+  - **Efficiency**: Focus on goals, not processes
+  - **Creativity**: AI handles execution, humans provide vision
+  - **Empowerment**: Complex tasks become achievable for everyone
+
+  HappyCapy is building this future today.
+</Note>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card
+    title="HappyCapy Philosophy"
+    icon="heart"
+    href="/concepts/philosophy"
+  >
+    Why we built HappyCapy this way
+  </Card>
+  <Card
+    title="See Features"
+    icon="stars"
+    href="/features/overview"
+  >
+    What can HappyCapy do?
+  </Card>
+  <Card
+    title="Try It Yourself"
+    icon="rocket"
+    href="/quickstart"
+  >
+    Get started in 5 minutes
+  </Card>
+  <Card
+    title="Technical Architecture"
+    icon="microchip"
+    href="/technical/architecture"
+  >
+    How it works under the hood
+  </Card>
+</CardGroup>

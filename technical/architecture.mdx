@@ -1,0 +1,530 @@
+---
+title: 'Technical Architecture'
+description: 'How HappyCapy works under the hood'
+---
+
+## High-Level Architecture
+
+```mermaid
+graph TB
+    A[User Browser] --> B[AI Gateway]
+    B --> C[Claude Agent SDK]
+    C --> D[Anthropic API]
+    C --> E[Tool Execution Layer]
+    E --> F[Sandbox VM]
+    E --> G[MCP Servers]
+    E --> H[Skills System]
+    F --> I[File System]
+    F --> J[Terminal]
+    F --> K[Network]
+```
+
+## Core Components
+
+<CardGroup cols={2}>
+  <Card title="Frontend" icon="browser">
+    **Browser-based interface**
+
+    - React application
+    - Real-time WebSocket connection
+    - Responsive design
+    - Mobile-first approach
+  </Card>
+
+  <Card title="AI Gateway" icon="door-open">
+    **Authentication & routing layer**
+
+    - User authentication
+    - Request routing
+    - Model selection
+    - Rate limiting
+    - Usage tracking
+  </Card>
+
+  <Card title="Claude Agent SDK" icon="robot">
+    **AI orchestration engine**
+
+    - Tool selection
+    - Context management
+    - Response generation
+    - Sub-agent spawning
+    - Error handling
+  </Card>
+
+  <Card title="Sandbox VM" icon="cube">
+    **Isolated execution environment**
+
+    - Cloud-based VMs (Fly.io)
+    - Per-user isolation
+    - Secure file system
+    - Network access
+    - Resource limits by plan
+  </Card>
+</CardGroup>
+
+## Request Flow
+
+<Steps>
+  <Step title="User Input">
+    User types a message in the browser interface.
+
+    **Data**: Natural language text, uploaded files, references
+  </Step>
+
+  <Step title="Gateway Processing">
+    AI Gateway receives request:
+    - Authenticates user
+    - Checks credits/limits
+    - Routes to appropriate service
+    - Logs request for analytics
+  </Step>
+
+  <Step title="Agent Processing">
+    Claude Agent SDK:
+    - Analyzes user intent
+    - Selects appropriate tools
+    - Loads relevant skills
+    - Queries MCP servers if needed
+    - Generates execution plan
+  </Step>
+
+  <Step title="Tool Execution">
+    SDK executes tools in sandbox:
+    - File read/write
+    - Code execution
+    - Web searches
+    - API calls
+    - Image/video generation
+  </Step>
+
+  <Step title="Response Generation">
+    Claude generates response based on:
+    - Tool execution results
+    - User intent
+    - Conversation context
+    - Available next steps
+  </Step>
+
+  <Step title="Delivery">
+    Response sent back through WebSocket:
+    - Real-time streaming
+    - Progress updates
+    - File downloads
+    - Error handling
+  </Step>
+</Steps>
+
+## Infrastructure
+
+### Cloud Platform
+
+<Info>
+  **HappyCapy runs on Fly.io** - global distributed platform
+</Info>
+
+**Benefits**:
+- Low latency (distributed edge locations)
+- Automatic scaling
+- High availability
+- Secure isolation
+- Fast VM provisioning
+
+### Sandbox Architecture
+
+Each user session gets an isolated sandbox:
+
+```
+┌─────────────────────────────────┐
+│     User Sandbox (Fly.io VM)    │
+├─────────────────────────────────┤
+│  File System (50-200GB)         │
+│  - /home/node/workspace/        │
+│  - Isolated from other users    │
+├─────────────────────────────────┤
+│  Compute (2-4 cores)            │
+│  - Python, Node.js, etc.        │
+│  - Tool execution               │
+├─────────────────────────────────┤
+│  Memory (4-8GB RAM)             │
+│  - Process memory               │
+│  - Caching                      │
+├─────────────────────────────────┤
+│  Network                        │
+│  - Internet access              │
+│  - API calls                    │
+│  - Firewalled from other users  │
+└─────────────────────────────────┘
+```
+
+<Tip>
+  **Sandbox specs depend on your plan** (Pro: 2c/4GB/50GB, Max: 4c/8GB/200GB)
+</Tip>
+
+## Model Routing
+
+### AI Gateway Architecture
+
+```mermaid
+graph LR
+    A[User Request] --> B[AI Gateway]
+    B --> C{Route to}
+    C --> D[Anthropic API]
+    C --> E[OpenRouter]
+    C --> F[User's Custom Keys]
+    D --> G[Claude Models]
+    E --> H[150+ Models]
+    F --> I[User-Configured Models]
+```
+
+### Supported Models
+
+<Tabs>
+  <Tab title="Anthropic (Direct)">
+    **Claude family models**:
+    - Claude 4.6 Opus (most capable)
+    - Claude 4.5 Sonnet (balanced)
+    - Claude 3 Haiku (fast & efficient)
+
+    **Benefits**:
+    - Best performance
+    - Latest features
+    - Highest quality
+    - Tool use optimized
+  </Tab>
+
+  <Tab title="Via Skills">
+    **150+ models accessible through skills**:
+    - GPT-4, GPT-3.5 (OpenAI)
+    - Gemini (Google)
+    - Llama models (Meta)
+    - Mistral models
+    - And many more...
+
+    **Usage**: Via skills like `generate-image`, `web-search`, etc.
+  </Tab>
+
+  <Tab title="User API Keys">
+    **Bring your own keys**:
+    - OpenRouter API key
+    - Direct API access
+    - Custom model selection
+
+    **Setup**: Configure in settings
+  </Tab>
+</Tabs>
+
+### Region Handling
+
+<Note>
+  **Important**: Anthropic API is blocked in some regions.
+</Note>
+
+HappyCapy's AI Gateway **transparently handles this**:
+- Routes through available regions
+- No user action needed
+- Works globally
+
+## MCP (Model Context Protocol)
+
+### What is MCP?
+
+MCP is a standardized protocol for connecting AI agents to external services and data sources.
+
+### MCP Architecture in HappyCapy
+
+```mermaid
+graph TB
+    A[Claude Agent SDK] --> B[MCP Client]
+    B --> C[MCP Server: Composio]
+    B --> D[MCP Server: Memory]
+    B --> E[MCP Server: GitHub]
+    B --> F[MCP Server: Custom]
+    C --> G[150+ App Integrations]
+    D --> H[Knowledge Graph]
+    E --> I[GitHub API]
+    F --> J[User-Defined Services]
+```
+
+### Available MCP Servers
+
+<AccordionGroup>
+  <Accordion title="Composio" icon="puzzle-piece">
+    **150+ app integrations**:
+    - Gmail, Google Drive, Calendar
+    - Slack, Discord, Teams
+    - GitHub, GitLab, Bitbucket
+    - Notion, Trello, Asana
+    - And many more...
+
+    **Setup**: OAuth authentication per service
+  </Accordion>
+
+  <Accordion title="Memory" icon="brain">
+    **Persistent knowledge graph**:
+    - Entity storage
+    - Relationship tracking
+    - Cross-session memory
+    - Semantic search
+
+    **Use case**: Remember information across conversations
+  </Accordion>
+
+  <Accordion title="GitHub Copilot" icon="github">
+    **Enhanced code assistance**:
+    - Repository context
+    - Code completions
+    - Best practices
+    - Pattern matching
+
+    **Requires**: GitHub Copilot subscription
+  </Accordion>
+
+  <Accordion title="Custom MCP" icon="wrench">
+    **User-configurable**:
+    - Private APIs
+    - Internal tools
+    - Custom data sources
+    - Specialized services
+
+    **Setup**: Advanced users can configure in ~/.claude.json
+  </Accordion>
+</AccordionGroup>
+
+## Skills System
+
+### Skill Architecture
+
+```
+┌─────────────────────────────────┐
+│         Skill Package            │
+├─────────────────────────────────┤
+│  SKILL.md                       │
+│  - Instructions for AI          │
+│  - Domain knowledge             │
+│  - Usage patterns               │
+├─────────────────────────────────┤
+│  Scripts (optional)             │
+│  - Helper scripts               │
+│  - Tool integrations            │
+├─────────────────────────────────┤
+│  Assets (optional)              │
+│  - Templates                    │
+│  - Configuration files          │
+└─────────────────────────────────┘
+```
+
+### How Skills Work
+
+<Steps>
+  <Step title="User Request">
+    "Generate an image of a sunset"
+  </Step>
+
+  <Step title="Skill Loading">
+    Agent SDK loads relevant skill (e.g., `generate-image`)
+  </Step>
+
+  <Step title="Knowledge Injection">
+    SKILL.md content added to agent's context:
+    - How to generate images
+    - What parameters to use
+    - Best practices
+  </Step>
+
+  <Step title="Execution">
+    Agent uses skill knowledge to:
+    - Call correct APIs
+    - Format requests properly
+    - Handle responses
+  </Step>
+
+  <Step title="Result">
+    Image generated and returned to user
+  </Step>
+</Steps>
+
+### Skill Storage
+
+- **System skills**: /home/node/.claude/skills/ (pre-installed)
+- **User skills**: Same location, user can add/modify
+- **Configuration**: ~/.claude/config.json
+
+## Data Flow & Security
+
+### Data Security
+
+<CardGroup cols={2}>
+  <Card title="Isolation" icon="shield">
+    - Each user has isolated sandbox
+    - No cross-user data access
+    - Secure file permissions
+  </Card>
+
+  <Card title="Encryption" icon="lock">
+    - HTTPS for all communication
+    - Encrypted WebSocket connections
+    - Secure token storage
+  </Card>
+
+  <Card title="Authentication" icon="key">
+    - JWT-based sessions
+    - OAuth for integrations
+    - API key management
+  </Card>
+
+  <Card title="Privacy" icon="user-shield">
+    - No training on user data
+    - Optional memory (user controlled)
+    - Data retention policies
+  </Card>
+</CardGroup>
+
+### Data Persistence
+
+<Tabs>
+  <Tab title="Session Data">
+    **Temporary** (deleted after session):
+    - Conversation history
+    - Temporary files
+    - Process state
+    - Cache
+
+    **Location**: Sandbox VM memory/disk
+  </Tab>
+
+  <Tab title="User Data">
+    **Persistent** (kept between sessions):
+    - Uploaded files (if saved)
+    - Skills (user-installed)
+    - MCP configurations
+    - Preferences
+
+    **Location**: User storage
+  </Tab>
+
+  <Tab title="Memory">
+    **Optional persistent** (if Memory MCP enabled):
+    - Knowledge graph
+    - Entities and relations
+    - Cross-session context
+
+    **Control**: User can enable/disable
+  </Tab>
+</Tabs>
+
+## Performance Optimizations
+
+<AccordionGroup>
+  <Accordion title="Context Compression" icon="compress">
+    - Automatic compaction when needed
+    - Intelligent summarization
+    - Preserves important information
+    - `/compact` command for manual control
+  </Accordion>
+
+  <Accordion title="Caching" icon="database">
+    - Web fetch results (15-min cache)
+    - Skill loading (session cache)
+    - API response caching (where appropriate)
+    - File system caching
+  </Accordion>
+
+  <Accordion title="Parallel Execution" icon="diagram-project">
+    - Sub-agents for parallel tasks
+    - Concurrent tool execution
+    - Background processing
+    - Async operations
+  </Accordion>
+
+  <Accordion title="Edge Distribution" icon="globe">
+    - Fly.io edge locations
+    - Low-latency routing
+    - Geographic distribution
+    - Fast VM provisioning
+  </Accordion>
+</AccordionGroup>
+
+## Known Limitations
+
+<Warning>
+  **Technical limitations to be aware of**:
+</Warning>
+
+- **Session independence**: No cross-session memory by default (use Memory MCP)
+- **Timeout limits**: Long tasks may timeout (API-imposed limits)
+- **Context windows**: Model-specific limits (200K tokens for Claude)
+- **File size limits**: Based on plan and upload restrictions
+- **Rate limits**: Requests per minute/hour (plan-dependent)
+- **Model switching**: Can cause incompatibility mid-conversation
+
+## Future Roadmap
+
+<Steps>
+  <Step title="Agent Teams (In Progress)">
+    Multiple Claude instances collaborating with GUI
+
+    **Status**: Research preview in Max plan
+  </Step>
+
+  <Step title="iOS Native App">
+    Native mobile experience
+
+    **Status**: Early access for Max users
+  </Step>
+
+  <Step title="Sandbox Restart">
+    Recover from stuck states without losing work
+
+    **Status**: In development
+  </Step>
+
+  <Step title="Enhanced Automations">
+    More triggers, better scheduling, complex workflows
+
+    **Status**: Planned
+  </Step>
+</Steps>
+
+## For Developers
+
+<Tip>
+  **Want to extend HappyCapy?**
+</Tip>
+
+- **Create custom skills**: Add specialized knowledge
+- **Configure MCP servers**: Connect to your services
+- **Use API keys**: Bring your own model access
+- **Contribute**: Join Discord and share your creations
+
+## Need More Technical Details?
+
+<CardGroup cols={2}>
+  <Card
+    title="MCP & Skills"
+    icon="puzzle-piece"
+    href="/technical/mcp-and-skills"
+  >
+    Deep dive into extensibility
+  </Card>
+  <Card
+    title="Models & Routing"
+    icon="brain"
+    href="/technical/models-and-routing"
+  >
+    AI model selection and routing
+  </Card>
+  <Card
+    title="Known Limitations"
+    icon="triangle-exclamation"
+    href="/technical/limitations"
+  >
+    What to watch out for
+  </Card>
+  <Card
+    title="Join Discord"
+    icon="discord"
+    href="https://discord.gg/N3vdDbvsF8"
+  >
+    Discuss technical topics
+  </Card>
+</CardGroup>
